@@ -1,0 +1,63 @@
+<section id="skills" class="section skills" aria-labelledby="skills-title">
+  <div class="container">
+    <app-section-heading
+      index="02"
+      eyebrow="Technical skills"
+      headingId="skills-title"
+      title="A toolkit built for"
+      highlight="modern frontends."
+      description="The technologies and practices I use to build, integrate, test and ship dependable frontend applications."
+    />
+
+    <ul class="skills-grid">
+      @for (skill of skills; track skill.name; let i = $index) {
+        <li
+          class="skill-card"
+          appReveal
+          [style.--skill-accent]="skill.accent"
+          [style.--reveal-delay]="(i % 5) * 60 + 'ms'"
+        >
+          <div class="skill-top">
+            <span class="skill-logo">
+              <app-skill-icon [name]="skill.icon" [size]="40" />
+            </span>
+            <span class="skill-index" aria-hidden="true">
+              {{ i < 9 ? '0' + (i + 1) : i + 1 }}
+            </span>
+          </div>
+          <span class="skill-category">{{ skill.category }}</span>
+          <h3>{{ skill.name }}</h3>
+          <p>{{ skill.description }}</p>
+        </li>
+      }
+    </ul>
+
+    <div class="skills-groups">
+      @for (group of skillGroups; track group.title; let i = $index) {
+        <article
+          class="skill-group-card"
+          appReveal
+          [style.--group-accent]="group.accent"
+          [style.--reveal-delay]="(i % 4) * 70 + 'ms'"
+        >
+          <div class="skill-group-head">
+            <span class="skill-group-icon" aria-hidden="true">
+              <app-icon [name]="group.icon" [size]="18" />
+            </span>
+            <h3>{{ group.title }}</h3>
+          </div>
+          <ul class="skill-group-list">
+            @for (item of group.items; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </article>
+      }
+    </div>
+
+    <p class="skills-footnote" appReveal>
+      <app-icon name="sparkles" [size]="15" />
+      <span>From reusable Angular and React components to REST API integration and functional testing — built for reliable financial workflows.</span>
+    </p>
+  </div>
+</section>

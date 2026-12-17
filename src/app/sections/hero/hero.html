@@ -1,0 +1,127 @@
+<section id="home" class="hero" aria-labelledby="hero-title">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="hero-status" appReveal>
+        <span class="status-dot" aria-hidden="true"></span>
+        {{ profile.availability }}
+      </p>
+
+      <p class="hero-role" appReveal [style.--reveal-delay]="'60ms'">
+        <span class="role-line" aria-hidden="true"></span>
+        {{ profile.role }}
+      </p>
+
+      <h1 id="hero-title" appReveal [style.--reveal-delay]="'110ms'">
+        <span class="h1-line">Interfaces that</span>
+        <span class="h1-line text-gradient">work beautifully.</span>
+      </h1>
+
+      <p class="hero-lead" appReveal [style.--reveal-delay]="'170ms'">
+        I'm <strong>{{ profile.name }}</strong> — a {{ profile.role }} with {{ profile.experience }} of
+        experience building responsive, API-driven web applications for microfinance and blockchain
+        platforms.
+      </p>
+
+      <div class="hero-actions" appReveal [style.--reveal-delay]="'230ms'">
+        <a class="btn btn--primary btn--lg" href="#projects">
+          View Projects
+          <app-icon name="arrow-right" [size]="18" />
+        </a>
+        <a
+          class="btn btn--ghost btn--lg"
+          [href]="profile.resumeUrl"
+          [attr.download]="profile.resumeFileName"
+          rel="noopener"
+          (click)="onResumeClick($event)"
+        >
+          <app-icon name="download" [size]="18" />
+          Download Resume
+        </a>
+      </div>
+
+      <div class="hero-socials" appReveal [style.--reveal-delay]="'290ms'">
+        <span class="socials-label">Find me on</span>
+        <div class="socials-list">
+          @for (social of socials; track social.label) {
+            <a
+              [href]="social.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              [appSafeLink]="social.url"
+              [attr.aria-label]="social.label + ' (opens in a new tab)'"
+            >
+              <app-icon [name]="social.icon" [size]="18" />
+            </a>
+          }
+          <span class="socials-divider" aria-hidden="true"></span>
+          <a
+            [href]="'mailto:' + profile.email"
+            [appSafeLink]="'mailto:' + profile.email"
+            [attr.aria-label]="'Send an email to ' + profile.name"
+          >
+            <app-icon name="mail" [size]="18" />
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual" appReveal [style.--reveal-delay]="'180ms'">
+      <div class="visual-glow" aria-hidden="true"></div>
+      <div class="visual-ring" aria-hidden="true"></div>
+
+      <div class="code-card">
+        <div class="code-card-head">
+          <div class="window-dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="file-tab">
+            <app-icon name="code" [size]="14" />
+            developer.ts
+          </div>
+          <span class="code-live" aria-hidden="true">
+            <span class="live-dot"></span>
+            ready
+          </span>
+        </div>
+
+        <div class="code-body" aria-hidden="true">
+          <span class="code-line"><span class="ln">1</span><span class="code-text"><span class="tok-kw">const</span> <span class="tok-var">developer</span> <span class="tok-op">=</span> <span class="tok-punc">&#123;</span></span></span>
+          <span class="code-line"><span class="ln">2</span><span class="code-text">  <span class="tok-prop">name</span><span class="tok-punc">:</span> <span class="tok-str">'{{ profile.name }}'</span><span class="tok-punc">,</span></span></span>
+          <span class="code-line"><span class="ln">3</span><span class="code-text">  <span class="tok-prop">role</span><span class="tok-punc">:</span> <span class="tok-str">'{{ profile.role }}'</span><span class="tok-punc">,</span></span></span>
+          <span class="code-line"><span class="ln">4</span><span class="code-text">  <span class="tok-prop">experience</span><span class="tok-punc">:</span> <span class="tok-str">'{{ profile.experience }}'</span><span class="tok-punc">,</span></span></span>
+          <span class="code-line"><span class="ln">5</span><span class="code-text">  <span class="tok-prop">stack</span><span class="tok-punc">:</span> <span class="tok-punc">[</span><span class="tok-str">'Angular'</span><span class="tok-punc">,</span> <span class="tok-str">'React'</span><span class="tok-punc">,</span> <span class="tok-str">'TypeScript'</span><span class="tok-punc">],</span></span></span>
+          <span class="code-line"><span class="ln">6</span><span class="code-text">  <span class="tok-prop">apis</span><span class="tok-punc">:</span> <span class="tok-str">'REST API, Postman'</span><span class="tok-punc">,</span></span></span>
+          <span class="code-line"><span class="ln">7</span><span class="code-text">  <span class="tok-prop">domain</span><span class="tok-punc">:</span> <span class="tok-str">'Microfinance &amp; blockchain'</span><span class="tok-punc">,</span></span></span>
+          <span class="code-line"><span class="ln">8</span><span class="code-text">  <span class="tok-prop">openToWork</span><span class="tok-punc">:</span> <span class="tok-bool">true</span><span class="tok-punc">,</span></span></span>
+          <span class="code-line"><span class="ln">9</span><span class="code-text"><span class="tok-punc">&#125;;</span></span></span>
+        </div>
+
+        <div class="code-statusbar" aria-hidden="true">
+          <span>TypeScript · Angular</span>
+          <span class="status-ok"><app-icon name="check" [size]="12" /> No errors</span>
+        </div>
+      </div>
+
+      <div class="float-card float-card--angular" aria-hidden="true">
+        <span class="float-icon"><app-skill-icon name="angular" [size]="31" /></span>
+        <span class="float-text">
+          <strong>Angular</strong>
+          <small>{{ profile.experience }} experience</small>
+        </span>
+      </div>
+
+      <div class="float-card float-card--react" aria-hidden="true">
+        <span class="float-icon"><app-skill-icon name="react" [size]="31" /></span>
+        <span class="float-text">
+          <strong>React</strong>
+          <small>Reusable components</small>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <a class="scroll-cue" href="#about" aria-label="Scroll to the About section">
+    <span class="scroll-mouse" aria-hidden="true"><span></span></span>
+    <span>Scroll to explore</span>
+  </a>
+</section>

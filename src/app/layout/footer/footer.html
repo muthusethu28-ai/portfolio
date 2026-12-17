@@ -1,0 +1,41 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a class="footer-brand" href="#home" [attr.aria-label]="profile.name + ' — back to top'">
+      <span class="footer-mark" aria-hidden="true">
+        <span class="footer-bracket">&lt;</span>{{ profile.initials }}<span class="footer-bracket">/&gt;</span>
+      </span>
+      <span class="footer-name">{{ profile.name }}</span>
+    </a>
+
+    <p class="footer-copy">
+      © {{ year }} {{ profile.name }}. Built with Angular, TypeScript &amp; care.
+    </p>
+
+    <div class="footer-actions">
+      <a
+        class="footer-social"
+        [href]="profile.githubUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        [appSafeLink]="profile.githubUrl"
+        aria-label="GitHub (opens in a new tab)"
+      >
+        <app-icon name="github" [size]="16" />
+      </a>
+      <a
+        class="footer-social"
+        [href]="profile.linkedinUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        [appSafeLink]="profile.linkedinUrl"
+        aria-label="LinkedIn (opens in a new tab)"
+      >
+        <app-icon name="linkedin" [size]="16" />
+      </a>
+      <a class="back-to-top" href="#home">
+        Back to top
+        <app-icon name="arrow-up" [size]="15" />
+      </a>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,48 @@
+<section id="about" class="section about" aria-labelledby="about-title">
+  <div class="container">
+    <app-section-heading
+      index="01"
+      eyebrow="About me"
+      headingId="about-title"
+      title="Thoughtful code. Interfaces that feel"
+      highlight="effortless."
+      description="I build responsive, API-driven web applications for microfinance and blockchain platforms — from reusable components and REST APIs to tested financial workflows."
+    />
+
+    <div class="about-grid">
+      <div class="about-story">
+        <p class="about-lead" appReveal>{{ about.lead }}</p>
+
+        @for (paragraph of about.paragraphs; track paragraph; let i = $index) {
+          <p class="about-paragraph" appReveal [style.--reveal-delay]="(i + 1) * 70 + 'ms'">
+            {{ paragraph }}
+          </p>
+        }
+
+        <div class="about-signature" appReveal>
+          <span class="signature-monogram" aria-hidden="true">{{ profile.initials }}</span>
+          <span class="signature-text">
+            <strong>{{ profile.name }}</strong>
+            <span>{{ profile.role }}</span>
+          </span>
+          <span class="signature-tag">
+            <span class="tag-dot" aria-hidden="true"></span>
+            {{ profile.experience }} experience
+          </span>
+        </div>
+      </div>
+
+      <div class="about-pillars">
+        @for (pillar of about.pillars; track pillar.title; let i = $index) {
+          <article class="pillar-card" appReveal [style.--reveal-delay]="i * 80 + 'ms'">
+            <span class="pillar-icon" aria-hidden="true">
+              <app-icon [name]="pillar.icon" [size]="22" />
+            </span>
+            <h3>{{ pillar.title }}</h3>
+            <p>{{ pillar.description }}</p>
+          </article>
+        }
+      </div>
+    </div>
+  </div>
+</section>

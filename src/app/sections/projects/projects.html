@@ -1,0 +1,84 @@
+<section id="projects" class="section projects" aria-labelledby="projects-title">
+  <div class="container">
+    <app-section-heading
+      index="03"
+      eyebrow="Selected projects"
+      headingId="projects-title"
+      title="Selected work,"
+      highlight="built to solve real problems."
+      description="Frontend projects shaped around real financial workflows — from crypto dashboards and wallets to trading bots and staking platforms."
+    />
+
+    <div class="projects-grid">
+      @for (project of projects; track project.title; let i = $index) {
+        <article class="project-card" appReveal [style.--reveal-delay]="i * 90 + 'ms'">
+          <div class="project-preview" [class]="'project-preview project-preview--' + project.accent">
+            <app-project-preview [variant]="project.preview" aria-hidden="true" />
+          </div>
+
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="project-category">{{ project.category }}</span>
+              <span class="project-number" aria-hidden="true">{{ project.number }} / {{ totalProjects }}</span>
+            </div>
+
+            <h3>{{ project.title }}</h3>
+            <p class="project-description">{{ project.description }}</p>
+
+            <ul class="project-features" aria-label="Key features">
+              @for (feature of project.features; track feature) {
+                <li>
+                  <span class="feature-check" aria-hidden="true">
+                    <app-icon name="check" [size]="11" />
+                  </span>
+                  <span>{{ feature }}</span>
+                </li>
+              }
+            </ul>
+
+            <div class="project-tech" aria-label="Technologies used">
+              @for (tech of project.technologies; track tech) {
+                <span class="tech-badge">{{ tech }}</span>
+              }
+            </div>
+
+            <div class="project-actions">
+              @if (hasRealLink(project.githubUrl)) {
+                <a
+                  class="btn btn--ghost btn--sm"
+                  [href]="project.githubUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  [appSafeLink]="project.githubUrl"
+                >
+                  <app-icon name="github" [size]="15" />
+                  GitHub
+                  <span class="sr-only">— {{ project.title }} source code (opens in a new tab)</span>
+                </a>
+              }
+              @if (hasRealLink(project.demoUrl)) {
+                <a
+                  class="btn btn--primary btn--sm"
+                  [href]="project.demoUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  [appSafeLink]="project.demoUrl"
+                >
+                  Live Demo
+                  <app-icon name="arrow-up-right" [size]="15" />
+                  <span class="sr-only">— {{ project.title }} (opens in a new tab)</span>
+                </a>
+              }
+              @if (!hasRealLink(project.githubUrl) && !hasRealLink(project.demoUrl)) {
+                <p class="project-note">
+                  <app-icon name="lock" [size]="13" />
+                  <span>Source code and live demo are not publicly available.</span>
+                </p>
+              }
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

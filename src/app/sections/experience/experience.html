@@ -1,0 +1,65 @@
+<section id="experience" class="section experience" aria-labelledby="experience-title">
+  <div class="container">
+    <app-section-heading
+      index="04"
+      eyebrow="Experience"
+      headingId="experience-title"
+      title="Three years of"
+      highlight="building for the web."
+      description="Hands-on frontend development for cryptocurrency, exchange, DeFi and microfinance platforms — from reusable components and REST API integration to testing and defect tracking."
+    />
+
+    <ol class="timeline">
+      @for (entry of experience; track $index; let i = $index) {
+        <li class="timeline-item" appReveal [style.--reveal-delay]="i * 90 + 'ms'">
+          <div class="timeline-meta">
+            <span class="timeline-period">{{ entry.period }}</span>
+            @if (entry.type) {
+              <span class="timeline-type">{{ entry.type }}</span>
+            }
+          </div>
+
+          <div class="timeline-axis" aria-hidden="true">
+            <span class="timeline-dot" [class.is-current]="entry.current"></span>
+          </div>
+
+          <article class="timeline-card" [attr.aria-label]="entry.role + ' at ' + entry.company">
+            <div class="card-head">
+              <div>
+                <h3>{{ entry.role }}</h3>
+                <p class="timeline-company">
+                  <app-icon name="briefcase" [size]="15" />
+                  {{ entry.company }}
+                </p>
+              </div>
+              @if (entry.current) {
+                <span class="current-badge">
+                  <span class="badge-dot" aria-hidden="true"></span>
+                  Current
+                </span>
+              }
+            </div>
+
+            @if (entry.location) {
+              <p class="timeline-location">
+                <app-icon name="map-pin" [size]="14" />
+                {{ entry.location }}
+              </p>
+            }
+
+            <p class="timeline-summary">{{ entry.summary }}</p>
+
+            <ul class="timeline-highlights" aria-label="Responsibilities">
+              @for (highlight of entry.highlights; track highlight) {
+                <li>
+                  <span class="highlight-bullet" aria-hidden="true"></span>
+                  <span>{{ highlight }}</span>
+                </li>
+              }
+            </ul>
+          </article>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

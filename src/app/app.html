@@ -1,0 +1,25 @@
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<div class="ambient-bg" aria-hidden="true">
+  <span class="ambient-grid"></span>
+  <span class="ambient-orb ambient-orb--blue"></span>
+  <span class="ambient-orb ambient-orb--violet"></span>
+</div>
+
+<app-header
+  [activeSection]="activeSection()"
+  [scrolled]="scrolled()"
+  [scrollProgress]="scrollProgress()"
+/>
+
+<main id="main-content" tabindex="-1">
+  <app-hero />
+  <app-about />
+  <app-skills />
+  <app-projects />
+  <app-experience />
+  <app-contact />
+</main>
+
+<app-footer />
+<app-toast />

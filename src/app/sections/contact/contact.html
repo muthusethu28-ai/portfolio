@@ -1,0 +1,172 @@
+<section id="contact" class="section contact" aria-labelledby="contact-title">
+  <div class="container">
+    <div class="contact-panel" appReveal>
+      <div class="contact-glow contact-glow--one" aria-hidden="true"></div>
+      <div class="contact-glow contact-glow--two" aria-hidden="true"></div>
+
+      <div class="contact-info">
+        <p class="contact-eyebrow">
+          <span class="contact-index">05</span>
+          <span class="contact-rule" aria-hidden="true"></span>
+          <span>Contact</span>
+        </p>
+
+        <h2 id="contact-title">
+          Have a role or idea in mind?
+          <span class="text-gradient">Let's talk.</span>
+        </h2>
+
+        <p class="contact-lead">
+          I'm open to Front-End Developer opportunities. Whether you have a question, a project, or
+          just want to connect, my inbox is always open.
+        </p>
+
+        <ul class="contact-list">
+          @for (method of contactMethods; track method.label) {
+            <li>
+              <a
+                class="contact-card"
+                [href]="method.href"
+                [attr.target]="method.external ? '_blank' : null"
+                [attr.rel]="method.external ? 'noopener noreferrer' : null"
+                [appSafeLink]="method.href"
+              >
+                <span class="contact-icon" aria-hidden="true">
+                  <app-icon [name]="method.icon" [size]="19" />
+                </span>
+                <span class="contact-copy">
+                  <span class="contact-label">{{ method.label }}</span>
+                  <span class="contact-value">{{ method.value }}</span>
+                </span>
+                <app-icon class="contact-arrow" name="arrow-up-right" [size]="17" />
+                @if (method.external) {
+                  <span class="sr-only">(opens in a new tab)</span>
+                }
+              </a>
+            </li>
+          }
+        </ul>
+
+        <div class="contact-topics">
+          <span class="topics-label">Open to</span>
+          <div class="topics-list">
+            <span class="topic-chip">Front-End Developer roles</span>
+            <span class="topic-chip">Angular &amp; React roles</span>
+            <span class="topic-chip">Fintech &amp; product teams</span>
+          </div>
+        </div>
+      </div>
+
+      <form
+        #contactForm
+        class="contact-form"
+        [formGroup]="form"
+        (ngSubmit)="onSubmit()"
+        novalidate
+      >
+        <div class="form-head">
+          <h3>Send a message</h3>
+          <p>Share a few details and your email app will open with the message ready to send.</p>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="contact-name">Name</label>
+            <input
+              id="contact-name"
+              name="name"
+              type="text"
+              formControlName="name"
+              autocomplete="name"
+              placeholder="Your full name"
+              [attr.aria-invalid]="showError('name')"
+              [attr.aria-describedby]="showError('name') ? 'contact-name-error' : null"
+            />
+            @if (showError('name')) {
+              <p id="contact-name-error" class="field-error" role="alert">
+                {{ errorMessage('name') }}
+              </p>
+            }
+          </div>
+
+          <div class="form-field">
+            <label for="contact-email">Email</label>
+            <input
+              id="contact-email"
+              name="email"
+              type="email"
+              formControlName="email"
+              autocomplete="email"
+              inputmode="email"
+              placeholder="you@company.com"
+              [attr.aria-invalid]="showError('email')"
+              [attr.aria-describedby]="showError('email') ? 'contact-email-error' : null"
+            />
+            @if (showError('email')) {
+              <p id="contact-email-error" class="field-error" role="alert">
+                {{ errorMessage('email') }}
+              </p>
+            }
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="contact-subject">Subject</label>
+          <input
+            id="contact-subject"
+            name="subject"
+            type="text"
+            formControlName="subject"
+            autocomplete="off"
+            placeholder="Role, project, or a quick hello"
+            [attr.aria-invalid]="showError('subject')"
+            [attr.aria-describedby]="showError('subject') ? 'contact-subject-error' : null"
+          />
+          @if (showError('subject')) {
+            <p id="contact-subject-error" class="field-error" role="alert">
+              {{ errorMessage('subject') }}
+            </p>
+          }
+        </div>
+
+        <div class="form-field">
+          <label for="contact-message">Message</label>
+          <textarea
+            id="contact-message"
+            name="message"
+            rows="5"
+            formControlName="message"
+            placeholder="Tell me a little about the role, project, or idea…"
+            [attr.aria-invalid]="showError('message')"
+            [attr.aria-describedby]="showError('message') ? 'contact-message-error' : null"
+          ></textarea>
+          @if (showError('message')) {
+            <p id="contact-message-error" class="field-error" role="alert">
+              {{ errorMessage('message') }}
+            </p>
+          }
+        </div>
+
+        <button class="btn btn--primary btn--lg btn--block" type="submit">
+          <app-icon name="send" [size]="17" />
+          Send message
+        </button>
+
+        <p id="contact-form-note" class="form-note">
+          <app-icon name="lock" [size]="13" />
+          <span>No data is stored or sent to a server — this form opens your email app.</span>
+        </p>
+
+        @if (mailtoReady()) {
+          <p class="form-success" role="status">
+            <app-icon name="check" [size]="15" />
+            <span>
+              Your email app should now be open. If it didn't launch, email me directly at
+              <a [href]="'mailto:' + profile.email">{{ profile.email }}</a>.
+            </span>
+          </p>
+        }
+      </form>
+    </div>
+  </div>
+</section>
